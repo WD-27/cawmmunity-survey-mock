@@ -1,0 +1,222 @@
+/* ---------- card ---------- */
+.mock-survey {
+  display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+  margin: .6rem 0 1rem; padding: .75rem 2.6rem .75rem 1rem; position: relative;
+  border: 1px solid #6b5c38; border-left: 4px solid #e6cd95; border-radius: 9px;
+  background: linear-gradient(108deg, #1a170f, rgba(12,12,10,.92) 83%); color: #f4f5f1;
+}
+.mock-survey-body { flex: 1 1 18rem; min-width: 0; }
+.mock-survey p { margin: 0; }
+.mock-survey-q { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; font-size: 1.02rem; }
+.mock-survey-tag { color: #e6cd95; font-size: .82rem; font-weight: 600; letter-spacing: .03em; }
+.mock-survey-opts { margin-top: .25rem !important; color: #d1d5dc; font-size: .9rem; }
+.mock-survey-sep { margin: 0 .5rem; color: #acb3bd; }
+.mock-survey-count { margin-left: .9rem; color: #acb3bd; font-size: .8rem; }
+.mock-survey button.mock-survey-go {
+  flex: 0 0 auto; padding: .5rem 1.1rem !important; border: 0 !important; border-radius: 7px !important;
+  font: 700 1rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; box-shadow: none !important; cursor: pointer;
+  background: #e6cd95 !important; color: #1a1408 !important; min-height: 0 !important;
+}
+.mock-survey button.mock-survey-go:hover, .mock-survey button.mock-survey-go:focus-visible { background: #f3e2bb !important; }
+.mock-survey button.mock-survey-x {
+  position: absolute; top: .3rem; right: .35rem; width: 1.9rem; height: 1.9rem; min-height: 0 !important;
+  padding: 0 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important;
+  background: transparent !important; color: #acb3bd !important;
+  font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.mock-survey button.mock-survey-x:hover, .mock-survey button.mock-survey-x:focus-visible { color: #faf7ef !important; background: rgba(230,205,149,.18) !important; }
+
+.live-heading button.mock-survey-pill {
+  display: inline-flex; align-items: center; gap: .3rem; margin: 0 .2rem 0 .8rem; padding: .2rem .75rem !important;
+  min-height: 0 !important; border: 1px solid #e6cd95 !important; border-radius: 99px !important;
+  background: rgba(230,205,149,.08) !important; color: #e6cd95 !important; box-shadow: none !important;
+  font: 600 .8rem/1.5 Bahnschrift,"Segoe UI",sans-serif !important; letter-spacing: .03em; cursor: pointer; white-space: nowrap;
+}
+.live-heading button.mock-survey-pill:hover, .live-heading button.mock-survey-pill:focus-visible { background: rgba(230,205,149,.2) !important; }
+@media (max-width: 560px) { .live-heading button.mock-survey-pill { margin-left: .4rem; } }
+
+/* ---------- question dialog ---------- */
+dialog.mock-q {
+  width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); overflow: auto; box-sizing: border-box;
+  padding: 1rem 1.2rem 1.3rem; border: 1px solid #6b5c38; border-radius: 12px;
+  background: #0b0c0f; color: #faf7ef; font: 16px/1.65 Bahnschrift,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;
+}
+dialog.mock-q::backdrop { background: rgba(0,0,0,.65); }
+.mock-q p { margin: 0; }
+.mock-q-top { display: flex; align-items: center; justify-content: space-between; color: #acb3bd; font-size: .85rem; }
+.mock-q button.mock-q-x { width: 2rem; height: 2rem; padding: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: transparent !important; color: #acb3bd !important; font-size: 1.3rem; line-height: 1; cursor: pointer; min-height: 0 !important; box-shadow: none !important; }
+.mock-q button.mock-q-x:hover, .mock-q button.mock-q-x:focus-visible { background: rgba(230,205,149,.18) !important; color: #faf7ef !important; }
+.mock-q-title { margin: .4rem 0 .3rem; font: 600 1.45rem/1.35 Cinzel,Georgia,"Yu Mincho",serif; color: #faf7ef; }
+.mock-q-src { margin: .2rem 0 0; color: #d1d5dc; font-size: .9rem; }
+.mock-q-src summary { cursor: pointer; color: #e6cd95; width: fit-content; }
+.mock-q-src[open] summary { margin-bottom: .5rem; }
+.mock-q-src-group { margin: 0 0 .6rem; padding-left: .8rem; border-left: 2px solid #3d3626; }
+.mock-q-src-label { margin: 0 0 .15rem !important; font-weight: 700; color: #faf7ef; }
+.mock-q-src-item { margin: 0 0 .4rem; }
+.mock-q-src-line { font-size: .8rem; color: #e6cd95 !important; }
+.mock-q-src-en { font: italic .88rem/1.5 Georgia,serif; }
+.mock-q-src-ja { font-size: .8rem; color: #acb3bd; }
+.mock-q-ex { margin: .9rem 0 .6rem !important; color: #d1d5dc; }
+.mock-q-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.mock-q-opt { position: relative; display: block; padding: .8rem .9rem; border: 1px solid #3d3626; border-radius: 10px;
+  background: #15140f; cursor: pointer; }
+.mock-q-opt input { position: absolute; top: .85rem; right: .8rem; accent-color: #e6cd95; width: 1.1rem; height: 1.1rem; margin: 0; }
+.mock-q-opt:has(input:checked) { border-color: #e6cd95; box-shadow: 0 0 0 1px #e6cd95 inset; }
+.mock-q-opt-name { display: block; font-weight: 700; margin-bottom: .4rem; padding-right: 1.4rem; }
+.mock-q-row { display: flex; justify-content: space-between; font-size: .9rem; color: #d1d5dc; }
+.mock-q-row b { color: #faf7ef; font-variant-numeric: tabular-nums; }
+.mock-q-why-label { display: block; margin: 1.1rem 0 .35rem; font-weight: 700; }
+textarea.mock-q-why { width: 100%; box-sizing: border-box; padding: .6rem .75rem; border: 1px solid #3d3626; border-radius: 10px;
+  background: #0f1115; color: #faf7ef; font: inherit; resize: vertical; }
+textarea.mock-q-why:focus { outline: 2px solid #e6cd95; outline-offset: 2px; }
+.mock-q button.mock-q-post { display: block; width: 100%; margin-top: .8rem; padding: .7rem !important; border: 0 !important; border-radius: 10px !important;
+  background: #e6cd95 !important; color: #1a1408 !important; font: 700 1rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; min-height: 0 !important; box-shadow: none !important; }
+.mock-q button.mock-q-post:hover, .mock-q button.mock-q-post:focus-visible { background: #f3e2bb !important; }
+.mock-q-note { margin-top: .45rem !important; font-size: .8rem; color: #acb3bd; }
+.mock-q-note.mock-q-warn { color: #f3c879; }
+@media (max-width: 400px) { .mock-q-choices { grid-template-columns: 1fr; } }
+
+/* ---------- tally box ---------- */
+.mock-tally { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid #6b5c38; border-radius: 9px; color: #d1d5dc; align-self: start; }
+.live-grid.mock-two > details.about-journal { grid-column: 1; grid-row: 1; }
+.live-grid.mock-two > .mock-tally { grid-column: 1; grid-row: 2; }
+.live-grid.mock-two > .reading-column { grid-column: 2; grid-row: 1 / span 3; }
+.live-grid:not(.mock-two) > .mock-tally { margin: 0 0 1rem; }
+.mock-tally-head { margin: 0 0 .5rem; font: 600 1rem/1.4 Cinzel,Georgia,"Yu Mincho",serif; color: #e6cd95; letter-spacing: .02em; }
+.mock-tally-row summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; font-size: .9rem; color: #faf7ef; }
+.mock-tally-n { color: #acb3bd; font-size: .8rem; }
+.mock-tally-row[open] summary { margin-bottom: .55rem; }
+.mock-tally-line { margin: 0 0 .5rem; }
+.mock-tally-lab { display: flex; justify-content: space-between; font-size: .82rem; }
+.mock-tally-lab b { color: #faf7ef; font-variant-numeric: tabular-nums; }
+.mock-tally-bar { height: 6px; margin-top: .2rem; border-radius: 99px; background: #26231a; overflow: hidden; }
+.mock-tally-bar span { display: block; height: 100%; border-radius: 99px; background: #e6cd95; }
+.mock-tally-note { margin: .35rem 0 0; font-size: .75rem; color: #acb3bd; line-height: 1.5; }
+.mock-tally-sample { color: #8d8470; }
+
+/* reset the site's own <details>/<summary> styling inside the mock */
+.mock-q details.mock-q-src, .mock-tally details.mock-tally-row { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+.mock-q details.mock-q-src > summary, .mock-tally details.mock-tally-row > summary {
+  font: 400 .9rem/1.5 Bahnschrift,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+  padding: 0 !important; border: 0 !important; background: none !important; min-height: 0 !important; list-style: none !important;
+}
+.mock-q details.mock-q-src > summary { color: #e6cd95 !important; }
+.mock-tally details.mock-tally-row > summary { color: #faf7ef !important; }
+.mock-q details.mock-q-src > summary::-webkit-details-marker, .mock-tally details.mock-tally-row > summary::-webkit-details-marker { display: none; }
+.mock-q details.mock-q-src > summary::after, .mock-tally details.mock-tally-row > summary::after { content: none !important; display: none !important; }
+.mock-q details.mock-q-src > summary::before, .mock-tally details.mock-tally-row > summary::before {
+  content: "▸" !important; display: inline-block !important; position: static !important; margin-right: .35rem; color: #e6cd95; transition: transform .15s;
+  width: auto !important; height: auto !important; border: 0 !important; background: none !important;
+}
+.mock-q details.mock-q-src[open] > summary::before, .mock-tally details.mock-tally-row[open] > summary::before { transform: rotate(90deg); }
+.mock-q a.mock-q-more { display: block; margin-top: 1rem; padding: .55rem .8rem; border: 1px solid #e6cd95; border-radius: 10px;
+  color: #e6cd95 !important; text-align: center; font-weight: 600; text-decoration: none !important; background: transparent; }
+.mock-q a.mock-q-more:hover, .mock-q a.mock-q-more:focus-visible { background: rgba(230,205,149,.12); }
+/* ---------- reasons (anonymous, plain text) ---------- */
+.mock-reasons-list { list-style: none; margin: .45rem 0 .2rem; padding: 0; }
+.mock-reason { position: relative; margin: 0 0 .4rem; padding: .35rem .55rem; border-left: 2px solid #3d3626; background: rgba(230,205,149,.04); border-radius: 0 6px 6px 0; }
+.mock-reason-text { margin: 0; font-size: .8rem; line-height: 1.5; color: #d1d5dc; white-space: pre-wrap; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.mock-reasons-short .mock-reason-text { -webkit-line-clamp: 2; }
+.mock-reason-open .mock-reason-text { -webkit-line-clamp: unset; display: block; }
+.mock-reason-sample { display: inline-block; margin-top: .15rem; padding: 0 .4rem; border: 1px solid #4d4532; border-radius: 99px; font-size: .65rem; color: #8d8470; }
+.mock-reason-none { font-size: .78rem; color: #8d8470; border-left-color: #26231a; }
+button.mock-reason-more { display: inline-block; margin: .1rem 0 0 .5rem; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  min-height: 0 !important; color: #e6cd95 !important; font: 600 .72rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; text-decoration: underline; }
+.mock-tally button.mock-tally-more { display: block; width: 100%; margin: .3rem 0 .5rem; padding: .4rem .6rem !important; border: 1px solid #e6cd95 !important; border-radius: 8px !important;
+  background: transparent !important; color: #e6cd95 !important; box-shadow: none !important; min-height: 0 !important; font: 600 .8rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; }
+.mock-tally button.mock-tally-more:hover, .mock-tally button.mock-tally-more:focus-visible { background: rgba(230,205,149,.12) !important; }
+
+dialog.mock-reasons { width: min(52rem, calc(100vw - 1.5rem)); }
+.mock-reasons-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .8rem; }
+.mock-reasons-col { min-width: 0; }
+.mock-reasons-h { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .3rem; font-size: .95rem; color: #faf7ef; }
+.mock-reasons-col .mock-reasons-list { max-height: min(55vh, 28rem); overflow-y: auto; padding-right: .3rem; overscroll-behavior: contain; }
+.mock-reasons-col .mock-reason-text { font-size: .86rem; }
+@media (max-width: 640px) {
+  .mock-reasons-cols { grid-template-columns: 1fr; }
+  .mock-reasons-col .mock-reasons-list { max-height: 34vh; }
+}
+
+.mock-q-done { text-align: center; padding: 1rem 0 .4rem; }
+.mock-q-done-mark { width: 3rem; height: 3rem; margin: 0 auto .5rem !important; border-radius: 50%; background: rgba(230,205,149,.15); color: #e6cd95; font-size: 1.6rem; line-height: 3rem; }
+.mock-q-done .mock-q-post { margin-top: 1.1rem; }
+.mock-survey-done { margin-left: .6rem; padding: 0 .45rem; border: 1px solid #6b5c38; border-radius: 99px; color: #e6cd95; font-size: .75rem; }
+.mock-q-answered { display: inline-block; margin: 0 0 .3rem !important; padding: .05rem .55rem; border: 1px solid #e6cd95; border-radius: 99px; color: #e6cd95; font-size: .78rem; }
+.mock-q-len { margin: .2rem 0 0 !important; text-align: right; font-size: .75rem; color: #8d8470; font-variant-numeric: tabular-nums; }
+.mock-reasons-list p.mock-reason-text { padding: 0 !important; margin: 0 !important; }
+.mock-reason.mock-reason-is-sample { padding-right: 2.9rem; }
+.mock-reason-sample { position: absolute; top: .4rem; right: .45rem; margin: 0; line-height: 1.4; }
+.mock-q-post-sub { margin-left: .35rem; font-size: .78rem; font-weight: 500; opacity: .85; }
+.mock-q-note:empty { display: none; }
+.mock-q p.mock-q-len { max-width: none !important; width: 100%; }
+
+.mock-q button.mock-q-thread { display: block; width: 100%; margin-top: .55rem; padding: .6rem !important; border: 1px solid #e6cd95 !important; border-radius: 10px !important;
+  background: transparent !important; color: #faf7ef !important; box-shadow: none !important; min-height: 0 !important; font: 600 .95rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; }
+.mock-q button.mock-q-thread:hover, .mock-q button.mock-q-thread:focus-visible { background: rgba(230,205,149,.1) !important; }
+.mock-q button.mock-q-thread .mock-q-post-sub { color: #acb3bd; }
+.mock-q-sep { height: 1px; margin: 1.1rem 0 .2rem; background: #2a2619; }
+.mock-q a.mock-q-more { display: table; margin: .8rem auto 0; padding: .3rem 1rem; border-color: #6b5c38; font-size: .85rem; font-weight: 500; }
+.mock-q a.mock-q-thread { display: block; width: 100%; box-sizing: border-box; margin-top: .55rem; padding: .6rem; border: 1px solid #e6cd95; border-radius: 10px; text-align: center; text-decoration: none !important; color: #faf7ef !important; font: 600 .95rem/1.4 Bahnschrift,"Segoe UI",sans-serif; }
+.mock-q a.mock-q-thread:hover, .mock-q a.mock-q-thread:focus-visible { background: rgba(230,205,149,.1); }
+.mock-q a.mock-q-thread .mock-q-post-sub { color: #acb3bd; }
+
+/* ---------- multi-question ---------- */
+.mock-q-choices[data-n="3"] { grid-template-columns: 1fr 1fr 1fr; }
+.mock-q-choices[data-n="3"] .mock-q-opt-name, .mock-q-choices:not([data-n="2"]) .mock-q-opt-name { margin-bottom: 0; }
+@media (max-width: 560px) { .mock-q-choices[data-n="3"] { grid-template-columns: 1fr; } }
+.mock-q-none { margin: .5rem 0 0 !important; padding: .45rem .65rem; border-left: 2px solid #6b5c38; background: rgba(230,205,149,.06); color: #d1d5dc; font-size: .82rem; line-height: 1.5; }
+.mock-q-src-links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: 0 !important; }
+.mock-q button.mock-q-more { display: table; margin: .8rem auto 0; padding: .3rem 1rem !important; border: 1px solid #6b5c38 !important; border-radius: 10px !important;
+  background: transparent !important; color: #e6cd95 !important; box-shadow: none !important; min-height: 0 !important; font: 500 .85rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; }
+.mock-q button.mock-q-more:hover, .mock-q button.mock-q-more:focus-visible { background: rgba(230,205,149,.12) !important; }
+
+.mock-list-items { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.mock-q button.mock-list-item { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; width: 100%; padding: .55rem .7rem !important;
+  border: 1px solid #3d3626 !important; border-radius: 9px !important; background: #15140f !important; color: #faf7ef !important; box-shadow: none !important; min-height: 0 !important;
+  font: 400 .92rem/1.45 Bahnschrift,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif !important; text-align: left; cursor: pointer; }
+.mock-q button.mock-list-item:hover, .mock-q button.mock-list-item:focus-visible { border-color: #e6cd95 !important; }
+.mock-list-num { color: #e6cd95; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mock-list-mark { color: #e6cd95; font-size: .75rem; white-space: nowrap; }
+.mock-list-done .mock-list-q { color: #acb3bd; }
+
+.mock-tally details.mock-tally-row + details.mock-tally-row { margin-top: .5rem !important; padding-top: .5rem !important; border-top: 1px solid #2a2619 !important; }
+.mock-tally button.mock-tally-all { display: block; width: 100%; margin: .7rem 0 .4rem; padding: .35rem .6rem !important; border: 1px dashed #6b5c38 !important; border-radius: 8px !important;
+  background: transparent !important; color: #d1d5dc !important; box-shadow: none !important; min-height: 0 !important; font: 500 .78rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; }
+.mock-tally button.mock-tally-all:hover, .mock-tally button.mock-tally-all:focus-visible { border-color: #e6cd95 !important; color: #e6cd95 !important; }
+dialog.mock-all .mock-all-rows details.mock-tally-row { border: 0 !important; padding: .5rem 0 !important; background: none !important; border-top: 1px solid #2a2619 !important; }
+dialog.mock-all details.mock-tally-row > summary { font: 400 .92rem/1.5 Bahnschrift,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif !important; color: #faf7ef !important; list-style: none !important; padding: 0 !important; border: 0 !important; background: none !important; cursor: pointer; display: flex; flex-wrap: wrap; gap: .1rem .6rem; }
+dialog.mock-all details.mock-tally-row > summary::-webkit-details-marker { display: none; }
+dialog.mock-all details.mock-tally-row > summary::after { content: none !important; display: none !important; }
+dialog.mock-all details.mock-tally-row > summary::before { content: "▸" !important; margin-right: .35rem; color: #e6cd95; display: inline-block; transition: transform .15s; }
+dialog.mock-all details.mock-tally-row[open] > summary::before { transform: rotate(90deg); }
+dialog.mock-all details.mock-tally-row[open] > summary { margin-bottom: .5rem; }
+dialog.mock-all .mock-tally-lab { display: flex; justify-content: space-between; font-size: .85rem; }
+dialog.mock-all .mock-tally-line { margin: 0 0 .5rem; }
+dialog.mock-all .mock-tally-bar { height: 6px; margin-top: .2rem; border-radius: 99px; background: #26231a; overflow: hidden; }
+dialog.mock-all .mock-tally-bar span { display: block; height: 100%; border-radius: 99px; background: #e6cd95; }
+dialog.mock-all .mock-tally-n { color: #acb3bd; font-size: .8rem; }
+dialog.mock-all button.mock-tally-more { display: block; width: 100%; margin: .3rem 0 .2rem; padding: .4rem .6rem !important; border: 1px solid #e6cd95 !important; border-radius: 8px !important;
+  background: transparent !important; color: #e6cd95 !important; box-shadow: none !important; min-height: 0 !important; font: 600 .8rem/1.4 Bahnschrift,"Segoe UI",sans-serif !important; cursor: pointer; }
+.mock-reasons-cols[data-n="3"] { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 640px) { .mock-reasons-cols[data-n="3"] { grid-template-columns: 1fr; } }
+.mock-tally details.mock-tally-row > summary, dialog.mock-all details.mock-tally-row > summary { display: block !important; }
+.mock-tally-row .mock-tally-q { display: inline; }
+.mock-tally-row .mock-tally-n { display: block; margin-left: 1.1rem; }
+.mock-tally-lab b { white-space: nowrap; margin-left: .5rem; }
+
+.mock-q-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .7rem; margin-top: .8rem; }
+.mock-q-links button.mock-q-more { display: inline-block; margin: 0; }
+@media (max-width: 420px) { .mock-q-links { flex-direction: column; align-items: stretch; } .mock-q-links button.mock-q-more { width: 100%; } }
+dialog.mock-result .mock-all-rows details.mock-tally-row { border-top: 0 !important; }
+dialog.mock-result .mock-q-post { margin-top: 1rem; }
+dialog.mock-result details.mock-tally-row > summary { display: none !important; }
+
+.mock-q-top { gap: .6rem; }
+button.mock-q-back { margin-right: auto; background: none !important; border: 0 !important; padding: .15rem .1rem !important; color: #e6cc95 !important; font-size: .85rem !important; cursor: pointer; white-space: nowrap; }
+button.mock-q-back:hover { text-decoration: underline; }
+button.mock-q-back + .mock-q-count { margin-right: auto; }
+
+p.mock-q-once { margin: .35rem 0 .7rem !important; padding: 0 !important; max-width: none !important; text-align: center; font-size: .78rem; color: #a9a195; }
+a.mock-games::before { content: "🎮\FE0E" !important; }
